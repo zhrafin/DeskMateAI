@@ -9,6 +9,10 @@
 
 > This repository plan describes the upgraded AI edition. The original DeskMate Mini and Standard proposal uses a fixed, offline personality engine. This README adds an LLM, voice, memory and controlled tools while keeping physical reactions deterministic. The upgrade is approved as the software direction; hardware selection, recurring budget and commercial release requirements still need team agreement. The starter code below is illustrative and has not been run against Groq in this environment.
 
+## DeskMate AI text demo V0.2
+
+See [local setup and testing](docs/DEMO_V0.2.md), [memory architecture](docs/MEMORY_ARCHITECTURE.md) and [future Render deployment](docs/RENDER_DEPLOYMENT.md) for the browser demo.
+
 ## Contents
 
 - [1. Project overview](#1-project-overview)

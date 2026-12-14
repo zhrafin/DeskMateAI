@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101716">
+  <title>DeskMate AI</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">••</span> DeskMate <span class="accent">AI</span></div>
+    <button id="open-memory" class="quiet" type="button">Memory <span id="memory-status">…</span></button>
+  </header>
+  <main class="workspace">
+    <section class="companion" aria-label="DeskMate display">
+      <div class="companion-header"><span>DESKMATE DISPLAY</span><span class="display-led" aria-hidden="true"></span></div>
+      <div class="oled" id="main-face" role="img" aria-label="Neutral expression"></div>
+      <div class="companion-footer"><span id="mood">NEUTRAL</span><span id="model">GPT-OSS 20B</span></div>
+      <p id="connection" role="status">Checking service…</p>
+    </section>
+    <section class="conversation" aria-labelledby="chat-title">
+      <header class="chat-header"><div><h1 id="chat-title">Conversation</h1><p>English &amp; বাংলা</p></div><button id="reset" class="quiet" type="button">＋ New chat</button></header>
+      <div class="messages" id="messages" role="log" aria-live="polite"></div>
+      <div class="chat-bottom">
+        <p id="chat-status" role="status"></p>
+        <form id="chat-form">
+          <label class="sr-only" for="message">Message</label>
+          <textarea id="message" rows="2" maxlength="2000" placeholder="Message DeskMate…"></textarea>
+          <button id="send" type="submit">Send <span aria-hidden="true">↑</span></button>
+        </form>
+        <p class="hint">Enter to send · Shift + Enter for a new line</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="memory-panel" aria-labelledby="memory-title">
+    <header class="panel-header"><div><h2 id="memory-title">Long-term memory</h2><p id="memory-count"></p></div><button id="close-memory" class="quiet" type="button" aria-label="Close memory">✕</button></header>
+    <p>Enable memory to let DeskMate save preferences you share. Turning it off pauses saving and recall while keeping your saved facts available here.</p>
+    <p>Chat messages, recent conversation and relevant saved facts are sent to Groq when used for a reply. Avoid sharing sensitive information. Clearing your browser cookies can remove access to your saved facts.</p>
+    <label class="toggle"><input id="consent" type="checkbox"> Enable memory</label>
+    <p id="memory-notice" role="status"></p>
+    <div id="memory-list"></div>
+    <form id="add-memory">
+      <label for="category">Category</label><select id="category" required></select>
+      <label for="memory-value">Fact or preference</label><input id="memory-value" maxlength="180" required>
+      <button type="submit">Save memory</button>
+    </form>
+    <button id="clear-memory" class="danger" type="button">Clear all memories</button>
+  </dialog>
+</body>
+</html>
